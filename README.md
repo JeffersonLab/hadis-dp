@@ -1,4 +1,7 @@
-# e2sar-utils
+# HAIDIS Data Processing Pipeline 
+
+This includes e2sar-root and e2sar receiver, as well as compiled executables for ERSAP, CODA and ROOT.
+
 
 A C++ utility library for e2sar project.
 
