@@ -2,9 +2,6 @@
 
 This includes e2sar-root and e2sar receiver, as well as compiled executables for ERSAP, CODA and ROOT.
 
-
-A C++ utility library for e2sar project.
-
 ## Dependencies
 
 ### Build Dependencies
@@ -135,7 +132,8 @@ RECV_IP (the network interface where incoming data packets are expected)
 must be properly set before running the application.
 
 ```
-docker run -it --network=host --entrypoint /bin/bash -e EJFAT_URI=$EJFAT_URI -e RECV_IP=$RECV_IP haidis-dp:latest
+docker run -it --network=host --entrypoint /bin/bash -v /scratch/ErsapUserDir:/user_data -e EJFAT_URI=$EJFAT_URI -e RECV_IP=$RECV_IP haidis-dp:latest
+
 ```
 
 #### Pushing the docker image to docker hub
@@ -144,7 +142,27 @@ docker login
 docker tag haidis-dp:latest gurjyan/haidis-dp:latest
 docker push gurjyan/haidis-dp:latest
 ```
+#### Pulling and running docker image on Perlmutter
+```
+podman-hpc pull docker.io/gurjyan/haidis-dp:latest
 
+podman-hpc run \
+-it --network=host \
+--entrypoint /bin/bash \
+-v /global/cfs/cdirs/m3792/haidis/ersap-data:/user_data \
+-e EJFAT_URI=$EJFAT_URI \
+-e RECV_IP=$RECV_IP \
+haidis-dp:latest
+
+
+podman-hpc run \
+--network=host \
+-v /global/cfs/cdirs/m3792/haidis/ersap-data:/user_data \
+-e EJFAT_URI=$EJFAT_URI \
+-e RECV_IP=$RECV_IP \
+haidis-dp:latest
+
+
+```
 ## License
-
 TBD
